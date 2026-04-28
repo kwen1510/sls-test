@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SLS HTML5 Interactive Starter</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #52616f;
+      --paper: #fffaf0;
+      --panel: #ffffff;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --wrong: #b42318;
+      --right: #087443;
+      --ring: #f59e0b;
+      --shadow: 0 1.2rem 3rem rgba(23, 32, 42, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 4vmin;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, rgba(245, 158, 11, 0.24), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(15, 118, 110, 0.20), transparent 36%),
+        linear-gradient(135deg, #fff7ed 0%, #ecfeff 100%);
+    }
+
+    main {
+      width: min(100%, 46rem);
+      background: var(--panel);
+      border: 0.12rem solid rgba(23, 32, 42, 0.12);
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: clamp(1.25rem, 4vw, 2rem);
+      background:
+        linear-gradient(135deg, rgba(15, 118, 110, 0.94), rgba(17, 94, 89, 0.94)),
+        repeating-linear-gradient(45deg, transparent 0 0.6rem, rgba(255, 255, 255, 0.12) 0.6rem 0.7rem);
+      color: white;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.5rem;
+      font-family: Verdana, sans-serif;
+      font-size: clamp(0.72rem, 2vw, 0.8rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 6vw, 3rem);
+      line-height: 1;
+    }
+
+    .intro {
+      margin: 0.85rem 0 0;
+      max-width: 34rem;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: Verdana, sans-serif;
+      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+      line-height: 1.6;
+    }
+
+    .content {
+      display: grid;
+      gap: 1rem;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      background: var(--paper);
+    }
+
+    .card {
+      padding: clamp(1rem, 3vw, 1.35rem);
+      background: rgba(255, 255, 255, 0.86);
+      border: 0.1rem solid rgba(23, 32, 42, 0.10);
+      border-radius: 1rem;
+    }
+
+    .prompt {
+      margin: 0 0 1rem;
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .answers {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    button {
+      width: 100%;
+      min-height: 3rem;
+      padding: 0.75rem 1rem;
+      border: 0;
+      border-radius: 0.8rem;
+      color: white;
+      background: var(--accent);
+      font-family: Verdana, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-0.08rem);
+    }
+
+    button:focus-visible {
+      outline: 0.2rem solid var(--ring);
+      outline-offset: 0.18rem;
+    }
+
+    button.secondary {
+      color: var(--accent-dark);
+      background: transparent;
+      border: 0.1rem solid currentColor;
+    }
+
+    button.secondary:hover {
+      color: white;
+      background: var(--accent-dark);
+    }
+
+    .status {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      font-family: Verdana, sans-serif;
+    }
+
+    .feedback {
+      min-height: 3.4rem;
+      margin: 0;
+      padding: 0.8rem 0.9rem;
+      border-radius: 0.8rem;
+      color: var(--muted);
+      background: rgba(23, 32, 42, 0.06);
+      line-height: 1.45;
+    }
+
+    .feedback.correct {
+      color: var(--right);
+      background: rgba(8, 116, 67, 0.10);
+    }
+
+    .feedback.incorrect {
+      color: var(--wrong);
+      background: rgba(180, 35, 24, 0.10);
+    }
+
+    .meter {
+      height: 0.85rem;
+      overflow: hidden;
+      border-radius: 999rem;
+      background: rgba(23, 32, 42, 0.12);
+    }
+
+    .meter span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #f59e0b, #0f766e);
+      transition: width 250ms ease;
+    }
+
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-family: Verdana, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .summary strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 36rem) {
+      body {
+        padding: 0;
+        place-items: stretch;
+      }
+
+      main {
+        min-height: 100vh;
+        border: 0;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="title">
+    <section class="hero">
+      <p class="eyebrow">HTML5 Interactive</p>
+      <h1 id="title">SLS Quick Check</h1>
+      <p class="intro">Answer three quick questions about HTML5 content for SLS. This file works offline and uses only HTML, CSS, and JavaScript.</p>
+    </section>
+
+    <section class="content">
+      <div class="card">
+        <p class="prompt" id="question">Loading question...</p>
+        <div class="answers" id="answers" role="group" aria-labelledby="question"></div>
+
+        <div class="status" aria-live="polite">
+          <p class="feedback" id="feedback">Choose an answer to begin.</p>
+          <div class="meter" aria-label="Progress">
+            <span id="progress"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary">
+        <span>Question <strong id="current">1</strong> of <strong id="total">3</strong></span>
+        <span>Score: <strong id="score">0</strong></span>
+        <button class="secondary" type="button" id="reset">Reset activity</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        text: "Where must index.html be placed inside the ZIP file?",
+        answers: [
+          "At the root of the ZIP file",
+          "Inside a folder named content",
+          "Inside an assets folder"
+        ],
+        correct: 0,
+        feedback: "Correct. SLS looks for index.html directly at the ZIP root."
+      },
+      {
+        text: "Which technologies are suitable for a simple SLS HTML5 package?",
+        answers: [
+          "Server-side code and databases",
+          "HTML, CSS, and client-side JavaScript",
+          "External APIs loaded from the internet"
+        ],
+        correct: 1,
+        feedback: "Correct. Keep the package client-side and self-contained."
+      },
+      {
+        text: "What should the interactive do when the iframe size changes?",
+        answers: [
+          "Scale and remain usable",
+          "Open a new browser tab",
+          "Require a fixed desktop width"
+        ],
+        correct: 0,
+        feedback: "Correct. Responsive content works better inside SLS frames."
+      }
+    ];
+
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const feedbackEl = document.getElementById("feedback");
+    const progressEl = document.getElementById("progress");
+    const currentEl = document.getElementById("current");
+    const totalEl = document.getElementById("total");
+    const scoreEl = document.getElementById("score");
+    const resetEl = document.getElementById("reset");
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    totalEl.textContent = questions.length;
+
+    function renderQuestion() {
+      const item = questions[currentIndex];
+      answered = false;
+      questionEl.textContent = item.text;
+      currentEl.textContent = currentIndex + 1;
+      feedbackEl.textContent = "Choose an answer.";
+      feedbackEl.className = "feedback";
+      answersEl.innerHTML = "";
+
+      item.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = answer;
+        button.addEventListener("click", () => checkAnswer(index));
+        answersEl.appendChild(button);
+      });
+
+      updateProgress();
+    }
+
+    function checkAnswer(selectedIndex) {
+      if (answered) {
+        return;
+      }
+
+      answered = true;
+      const item = questions[currentIndex];
+      const isCorrect = selectedIndex === item.correct;
+      const buttons = answersEl.querySelectorAll("button");
+
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        button.style.opacity = index === item.correct ? "1" : "0.58";
+      });
+
+      if (isCorrect) {
+        score += 1;
+        scoreEl.textContent = score;
+        feedbackEl.textContent = item.feedback;
+        feedbackEl.className = "feedback correct";
+      } else {
+        feedbackEl.textContent = "Not quite. Review the feedback, then continue.";
+        feedbackEl.className = "feedback incorrect";
+      }
+
+      setTimeout(() => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex += 1;
+          renderQuestion();
+        } else {
+          showComplete();
+        }
+      }, 1100);
+    }
+
+    function updateProgress() {
+      const percent = (currentIndex / questions.length) * 100;
+      progressEl.style.width = `${percent}%`;
+    }
+
+    function showComplete() {
+      questionEl.textContent = "Activity complete";
+      answersEl.innerHTML = "";
+      feedbackEl.textContent = `You scored ${score} out of ${questions.length}.`;
+      feedbackEl.className = score === questions.length ? "feedback correct" : "feedback";
+      progressEl.style.width = "100%";
+      currentEl.textContent = questions.length;
+    }
+
+    resetEl.addEventListener("click", () => {
+      currentIndex = 0;
+      score = 0;
+      scoreEl.textContent = score;
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
